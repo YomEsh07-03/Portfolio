@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yomesh Raut - Professional Portfolio</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+        :root {
+            --bg-dark: #07090f;
+            --bg-light: #111827;
+            --surface: rgba(26, 29, 36, 0.7);
+            --glass: rgba(255, 255, 255, 0.03);
+            --border: rgba(255, 255, 255, 0.08);
+            --highlight: #3b82f6;
+            --highlight-glow: rgba(59, 130, 246, 0.5);
+            --text-main: #f3f4f6;
+            --text-muted: #9ca3af;
+        }
+
+        * { 
+            margin: 0; 
+            padding: 0; 
+            box-sizing: border-box; 
+            font-family: 'Inter', sans-serif; 
+        }
+
+        body { 
+            background: radial-gradient(circle at top center, var(--bg-light), var(--bg-dark) 80%);
+            color: var(--text-main); 
+            padding: 2rem; 
+            overflow-x: hidden; 
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        nav { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            margin-bottom: 4rem; 
+            max-width: 1100px;
+            margin-left: auto;
+            margin-right: auto;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 1.5rem;
+        }
+
+        .logo { 
+            font-size: 1.2rem; 
+            font-weight: 700;
+            letter-spacing: 1px;
+            color: var(--text-main);
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+        }
+
+        .nav-links a { 
+            color: var(--text-muted); 
+            text-decoration: none; 
+            margin-left: 2rem; 
+            transition: all 0.3s ease; 
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover { 
+            color: var(--highlight); 
+            text-shadow: 0 0 8px var(--highlight-glow);
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        header { 
+            text-align: center; 
+            margin-bottom: 5rem; 
+            margin-top: 3rem;
+            animation: fadeIn 1.2s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .profile-container {
+            width: 170px;
+            height: 170px;
+            margin: 0 auto 2rem auto;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #3b82f6, #8b5cf6, #ec4899);
+            padding: 4px;
+            box-shadow: 0 0 25px rgba(59, 130, 246, 0.4);
+            transition: transform 0.3s ease;
+        }
+
+        .profile-container:hover {
+            transform: scale(1.05);
+        }
+
+        .profile-pic {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background-color: var(--bg-dark);
+            object-fit: cover;
+            display: block;
+        }
+
+        header h1 { 
+            font-size: clamp(2.5rem, 6vw, 4rem); 
+            font-weight: 700;
+            letter-spacing: -1px;
+            background: linear-gradient(to right, #ffffff, #9ca3af);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1rem;
+        }
+
+        .student-info {
+            display: inline-flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 10px;
+            background: var(--surface);
+            backdrop-filter: blur(10px);
+            padding: 12px 28px;
+            border-radius: 30px;
+            border: 1px solid var(--border);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+        }
+
+        .student-info span {
+            font-size: 0.95rem;
+            color: var(--text-main);
+            font-weight: 500;
+            letter-spacing: 0.5px;
+        }
+
+        .student-info span:not(:last-child)::after {
+            content: "•";
+            margin-left: 15px;
+            color: var(--highlight);
+        }
+
+        section {
+            margin-bottom: 7rem;
+        }
+
+        .section-title {
+            font-size: 1.7rem;
+            font-weight: 600;
+            margin-bottom: 2.5rem;
+            color: var(--text-main);
+            display: inline-block;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 50px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--highlight), transparent);
+            border-radius: 2px;
+        }
+
+        .skills-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .skill-tag {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            padding: 12px 24px;
+            border-radius: 30px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: var(--text-main);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            backdrop-filter: blur(5px);
+        }
+
+        .skill-tag:hover {
+            border-color: var(--highlight);
+            color: #fff;
+            background: rgba(59, 130, 246, 0.1);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(59, 130, 246, 0.2);
+        }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 35px;
+            transition: all 0.4s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            backdrop-filter: blur(10px);
+        }
+
+        .card:hover {
+            border-color: var(--highlight);
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), 0 0 20px rgba(59, 130, 246, 0.15);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .card h3 {
+            font-size: 1.35rem;
+            font-weight: 600;
+            color: var(--text-main);
+            margin-bottom: 15px;
+        }
+
+        .card p {
+            color: var(--text-muted);
+            font-size: 1rem;
+            line-height: 1.7;
+            margin-bottom: 25px;
+        }
+
+        .btn {
+            display: inline-block;
+            text-decoration: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            border: 1px solid var(--highlight);
+            color: var(--highlight);
+            transition: all 0.3s ease;
+            text-align: center;
+            background: transparent;
+        }
+
+        .btn:hover {
+            background: var(--highlight);
+            color: #fff;
+            box-shadow: 0 0 15px var(--highlight-glow);
+        }
+
+        .cert-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 30px;
+        }
+
+        .cert-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .cert-card:hover {
+            border-color: var(--highlight);
+            transform: translateY(-6px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3), 0 0 15px rgba(59, 130, 246, 0.1);
+        }
+
+        .cert-image-placeholder {
+            width: 100%;
+            height: 280px;
+            background-color: rgba(0, 0, 0, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-bottom: 1px solid var(--border);
+            padding: 15px; 
+        }
+
+        .cert-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain; 
+            display: block;
+            border-radius: 4px;
+        }
+
+        .cert-details {
+            padding: 25px;
+        }
+
+        .cert-details h4 {
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: var(--text-main);
+            margin-bottom: 6px;
+        }
+
+        .cert-details p {
+            font-size: 0.95rem;
+            color: var(--highlight);
+            font-weight: 500;
+        }
+
+        .contact-form {
+            background: var(--surface);
+            padding: 45px;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            max-width: 650px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        input, textarea { 
+            width: 100%; 
+            padding: 16px; 
+            margin-bottom: 20px; 
+            background: rgba(0, 0, 0, 0.3); 
+            border: 1px solid var(--border); 
+            border-radius: 8px; 
+            color: var(--text-main); 
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: var(--highlight);
+            background: rgba(0, 0, 0, 0.5);
+            box-shadow: 0 0 12px rgba(59, 130, 246, 0.2);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 150px;
+        }
+
+        button { 
+            padding: 16px 32px; 
+            background: linear-gradient(135deg, #3b82f6, #2563eb); 
+            color: white;
+            font-weight: 600; 
+            border-radius: 8px; 
+            cursor: pointer; 
+            border: none;
+            transition: all 0.3s ease;
+            font-size: 1.05rem;
+            width: 100%;
+            letter-spacing: 1px;
+        }
+
+        button:hover {
+            background: linear-gradient(135deg, #60a5fa, #3b82f6);
+            box-shadow: 0 0 20px var(--highlight-glow);
+            transform: translateY(-2px);
+        }
+
+        footer { 
+            text-align: center; 
+            margin-top: 6rem; 
+            padding-top: 2.5rem;
+            border-top: 1px solid var(--border);
+            color: var(--text-muted); 
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            header h1 { font-size: 2.2rem; }
+            .nav-links { display: none; }
+            .student-info { flex-direction: column; gap: 8px; text-align: center; border-radius: 16px; }
+            .student-info span:not(:last-child)::after { display: none; }
+            .cert-grid { grid-template-columns: 1fr; }
+            .cert-image-placeholder { height: 220px; }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="logo">Yomesh Raut</div>
+        <div class="nav-links">
+            <a href="#skills">Skills</a>
+            <a href="#projects">Projects</a>
+            <a href="#certifications">Certifications</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <header>
+            <div class="profile-container">
+                <img src="file:///D:/AI5/Portfolio/Screenshot%202026-04-12%20163823.png" alt="Yomesh Raut Profile Picture" class="profile-pic">
+            </div>
+            <h1>Yomesh Nitin Raut</h1>
+            
+            <div class="student-info">
+                <span>Information Technology</span>
+                <span>MIT Student</span>
+            </div>
+        </header>
+
+        <section id="skills">
+            <h2 class="section-title">Technical Proficiencies</h2>
+            <div class="skills-grid">
+                <div class="skill-tag">Python</div>
+                <div class="skill-tag">C</div>
+                <div class="skill-tag">HTML</div>
+                <div class="skill-tag">CSS</div>
+                <div class="skill-tag">Web Development</div>
+            </div>
+        </section>
+
+        <section id="projects">
+            <h2 class="section-title">Projects & Experience</h2>
+            <div class="grid-container">
+                
+                <div class="card">
+                    <div>
+                        <h3>Anime Vault Directory</h3>
+                        <p>A responsive web directory built with modern HTML5 and CSS3. Utilizes custom grid layouts, dynamic hover states, and advanced styling to deliver a structured and engaging user interface.</p>
+                    </div>
+                    <a href="D:\AI5\Portfolio\anime\index.html" class="btn">View Project</a>
+                </div>
+
+                <div class="card">
+                    <div>
+                        <h3>Virtual Physics Lab</h3>
+                        <p>An interactive simulation framework designed to visualize physics mechanics. Focuses on pendulum motion analysis to provide an accessible and accurate digital tool for educational purposes.</p>
+                    </div>
+                    <a href="#" class="btn">View Details</a>
+                </div>
+
+                <div class="card">
+                    <div>
+                        <h3>Python Related</h3>
+                        <p>A comprehensive repository documenting algorithmic problem-solving, structural implementations, and automation scripts developed using Python.</p>
+                    </div>
+                    <a href="https://github.com/YomEsh07-03/Python-Practice" class="btn" target="_blank">View GitHub Repository</a>
+                </div>
+
+            </div>
+        </section>
+
+        <section id="certifications">
+            <h2 class="section-title">Credentials & Certifications</h2>
+            <div class="cert-grid">
+                
+                <div class="cert-card">
+                    <div class="cert-image-placeholder">
+                        <img src="file:///D:/AI5/Portfolio/Claude%20101.png" alt="Claude 101 Certificate">
+                    </div>
+                    <div class="cert-details">
+                        <h4>Claude 101</h4>
+                        <p>Anthropic</p>
+                    </div>
+                </div>
+
+                <div class="cert-card">
+                    <div class="cert-image-placeholder">
+                       <img src="file:///D:/AI5/Portfolio/AI%20Fluency%20Foundations.png" alt="AI Fluency Foundations Certificate">
+                    </div>
+                    <div class="cert-details">
+                        <h4>AI Fluency: Framework & Foundations</h4>
+                        <p>Anthropic</p>
+                    </div>
+                </div>
+
+                <div class="cert-card">
+                    <div class="cert-image-placeholder">
+                        <img src="file:///D:/AI5/Portfolio/AI%20Fluency%20for%20Students.png" alt="AI Fluency for Students Certificate">
+                    </div>
+                    <div class="cert-details">
+                        <h4>AI Fluency for Students</h4>
+                        <p>Anthropic</p>
+                    </div>
+                </div>
+
+                <div class="cert-card">
+                    <div class="cert-image-placeholder">
+                        <img src="file:///D:/AI5/Portfolio/AI%20Fluency%20for%20Nonprofits.png" alt="AI Fluency for Nonprofits Certificate">
+                    </div>
+                    <div class="cert-details">
+                        <h4>AI Fluency for Nonprofits</h4>
+                        <p>Anthropic</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <section id="contact">
+            <h2 class="section-title">Contact</h2>
+            <div class="contact-form">
+                <form action="mailto:yomeshraut@gmail.com" method="post" enctype="text/plain">
+                    <input type="text" name="Name" placeholder="Full Name" required>
+                    <input type="email" name="Email" placeholder="Email Address" required>
+                    <textarea name="Message" placeholder="Your Message Details" required></textarea>
+                    <button type="submit">Send via Email</button>
+                </form>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Yomesh Raut. All rights reserved.</p>
+    </footer>
+</body>
+</html>
